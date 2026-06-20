@@ -1,0 +1,140 @@
+{
+  "projectInfo": {
+    "name": "Agai Liquor Management"
+  },
+  "collections": [
+    {
+      "name": "users",
+      "description": "Store user profiles and roles.",
+      "documents": [
+        {
+          "id": "user1",
+          "fields": {
+            "name": "Owner User",
+            "email": "owner@example.com",
+            "role": "owner",
+            "createdAt": "2024-01-01T00:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "description": "Product catalog.",
+      "documents": [
+        {
+          "id": "prod1",
+          "fields": {
+            "name": "Tusker Lager 500ml",
+            "category": "Beer Bottle",
+            "brand": "Tusker",
+            "sku": "TSK-500",
+            "barcode": "1234567890",
+            "unitType": "bottle",
+            "currentStock": 50,
+            "sellingPrice": 300,
+            "buyingPrice": 150,
+            "minStock": 20,
+            "targetStock": 100,
+            "status": "active"
+          }
+        }
+      ]
+    },
+    {
+      "name": "shifts",
+      "description": "Work shifts for attendants.",
+      "documents": [
+        {
+          "id": "shift1",
+          "fields": {
+            "date": "2024-05-01",
+            "startTime": "2024-05-01T08:00:00Z",
+            "endTime": "2024-05-01T17:00:00Z",
+            "attendantId": "user2",
+            "status": "closed"
+          }
+        }
+      ]
+    },
+    {
+      "name": "stock_counts",
+      "description": "Stock counted during shift open/close.",
+      "documents": [
+        {
+          "id": "count1",
+          "fields": {
+            "shiftId": "shift1",
+            "type": "opening",
+            "attendantId": "user2",
+            "date": "2024-05-01T08:00:00Z",
+            "items": [
+              {
+                "productId": "prod1",
+                "countedQuantity": 50
+              }
+            ],
+            "imageUrl": "https://example.com/image.jpg",
+            "notes": "All good"
+          }
+        }
+      ]
+    },
+    {
+      "name": "deliveries",
+      "description": "Stock arrivals from suppliers.",
+      "documents": [
+        {
+          "id": "del1",
+          "fields": {
+            "supplier": "EABL",
+            "receiptNumber": "RCT-001",
+            "date": "2024-05-01T10:00:00Z",
+            "items": [
+               {
+                 "productId": "prod1",
+                 "quantity": 100,
+                 "unitCost": 150
+               }
+            ],
+            "totalAmount": 15000,
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "name": "expenses",
+      "description": "Operational expenses.",
+      "documents": [
+        {
+          "id": "exp1",
+          "fields": {
+            "amount": 2000,
+            "category": "Electricity",
+            "date": "2024-05-02T10:00:00Z",
+            "description": "May power bill",
+            "status": "approved",
+            "addedBy": "user2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "losses",
+      "description": "Loss control for breakages and missing stock.",
+      "documents": [
+        {
+          "id": "loss1",
+          "fields": {
+            "productId": "prod1",
+            "quantity": 2,
+            "reason": "breakage",
+            "date": "2024-05-03T14:00:00Z",
+            "recordedBy": "user2"
+          }
+        }
+      ]
+    }
+  ]
+}
