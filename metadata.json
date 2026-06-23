@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Liquor Inventory Manager",
+  "description": "A simple inventory manager for tracking liquor items.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
